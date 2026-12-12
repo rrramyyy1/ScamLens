@@ -8,24 +8,24 @@ st.set_page_config(
     page_title="ScamLens | Advanced AI",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="expanded"  # القائمة هتفتح لوحدها
+    initial_sidebar_state="expanded"  # يفتح القائمة تلقائياً
 )
 
-# 2. حقن CSS مخصص لتصميم متطور
+# 2. حقن CSS مخصص (بدون إخفاء الشريط العلوي بالكامل عشان السهم يفضل ظاهر)
 st.markdown("""
 <style>
-    /* إخفاء منيو Streamlit والفوتر بس نسيب سهم القائمة الجانبية يظهر */
+    /* إخفاء منيو Streamlit والفوتر والـ Deploy بس */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
-    header {visibility: hidden;}
+    .stAppDeployButton {display: none;}
+    [data-testid="stToolbar"] {display: none;}
     
-    /* إظهار سهم القائمة الجانبية (اللي فوق على الشمال) */
+    /* نثبت لون سهم القائمة الجانبية عشان يبان */
     [data-testid="collapsedControl"] {
-        visibility: visible !important;
-        display: block !important;
         color: #60a5fa !important;
-        top: 2rem;
-        left: 1rem;
+        background-color: #1e293b !important;
+        border-radius: 10px !important;
+        padding: 5px !important;
     }
     
     .stApp {
@@ -100,7 +100,7 @@ st.markdown("""
 st.sidebar.markdown("## 🛡️ ScamLens Admin")
 st.sidebar.markdown("---")
 password = st.sidebar.text_input("كلمة المرور للدخول", type="password")
-if password == "admin123": # باسورد بسيط لتجربة الصلاحيات
+if password == "admin123":
     st.sidebar.success("تم تسجيل الدخول بنجاح ✅")
     total, high_risk, recent = database.get_stats()
     st.sidebar.metric("إجمالي الرسائل المفحوصة", total)
