@@ -1,5 +1,6 @@
 import streamlit as st
 import time
+import database
 from analyzer import analyzer
 
 # 1. إعدادات الصفحة
@@ -13,19 +14,16 @@ st.set_page_config(
 # 2. حقن CSS مخصص لتصميم متطور (Cyber Security Theme)
 st.markdown("""
 <style>
-    /* إخفاء العناصر الافتراضية المزعجة */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
     
-    /* خلفية متدرجة داكنة */
     .stApp {
         background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
         color: #e2e8f0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     
-    /* تصميم مربع الإدخال */
     .stTextArea textarea {
         background-color: rgba(255, 255, 255, 0.05) !important;
         color: #fff !important;
@@ -40,7 +38,6 @@ st.markdown("""
         box-shadow: 0 0 20px rgba(96, 165, 250, 0.4) !important;
     }
     
-    /* تصميم الزر */
     .stButton > button {
         background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
         color: white !important;
@@ -58,7 +55,6 @@ st.markdown("""
         box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6) !important;
     }
 
-    /* تصميم بطاقات النتائج */
     .result-card {
         background: rgba(30, 41, 59, 0.7);
         backdrop-filter: blur(10px);
@@ -90,7 +86,22 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# 3. الهيدر
+# 3. الشريط الجانبي (Admin Dashboard)
+st.sidebar.markdown("## 🛡️ ScamLens Admin")
+st.sidebar.markdown("---")
+password = st.sidebar.text_input("كلمة المرور للدخول", type="password")
+if password == "admin123": # باسورد بسيط لتجربة الصلاحيات
+    st.sidebar.success("تم تسجيل الدخول بنجاح ✅")
+    total, high_risk, recent = database.get_stats()
+    st.sidebar.metric("إجمالي الرسائل المفحوصة", total)
+    st.sidebar.metric("تهديدات عالية الخطورة", high_risk)
+    st.sidebar.markdown("### 🔍 آخر 5 فحوصات:")
+    for row in recent:
+        st.sidebar.caption(f"⏱ {row[3]} | {row[2]} ({row[1]}/100)")
+else:
+    st.sidebar.info("💡 أدخل كلمة المرور (admin123) لعرض إحصائيات النظام.")
+
+# 4. الهيدر
 st.markdown("""
 <div style='text-align: center; margin-bottom: 40px;'>
     <h1 style='font-size: 50px; font-weight: 900; margin-bottom: 0;'>
@@ -102,7 +113,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# 4. تقسيم الشاشة
+# 5. تقسيم الشاشة
 col1, col2 = st.columns([1, 1.2], gap="large")
 
 with col1:
@@ -123,23 +134,23 @@ with col2:
         if not message.strip():
             st.warning("⚠️ الرجاء إدخال نص للتحليل.")
         else:
-            # تأثير التحميل (Spinner) ليعطي طابع الاحترافية
             with st.spinner("🧠 جاري تحليل الأنماط والذكاء الاصطناعي..."):
-                time.sleep(1.5) # تأخير بسيط جدا لواجهة أفضل
+                time.sleep(1.5)
                 score, level, reasons = analyzer.analyze(message)
             
-            # تحديد لون الدرجة
+            # تسجيل النتيجة في قاعدة البيانات
+            database.log_analysis(message, score, level)
+            
             if score >= 70:
-                color = "#ef4444" # أحمر
+                color = "#ef4444"
                 status_icon = "🚨"
             elif score >= 40:
-                color = "#f59e0b" # برتقالي
+                color = "#f59e0b"
                 status_icon = "⚠️"
             else:
-                color = "#10b981" # أخضر
+                color = "#10b981"
                 status_icon = "✅"
 
-            # بناء البطاقة الزجاجية للنتيجة
             html_card = f"""
             <div class="result-card">
                 <h4 style="text-align: center; color: #94a3b8; margin-bottom: 5px;">درجة الخطورة</h4>
@@ -165,4 +176,5 @@ with col2:
     else:
         st.info("👈 في انتظار إدخال النص من القائمة اليسرى لبدء الفحص الذكي...")
 
+st.markdown("<br><br>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #64748b; font-size: 14px;'>ScamLens © 2026 | Developed by Ahmed Ramy</p>", unsafe_allow_html=True)
