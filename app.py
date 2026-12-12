@@ -8,32 +8,20 @@ st.set_page_config(
     page_title="ScamLens | Advanced AI",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="expanded"  # يفتح القائمة تلقائياً
+    initial_sidebar_state="expanded"  # القائمة هتفتح لوحدها
 )
 
-# 2. حقن CSS مخصص (بدون إخفاء الشريط العلوي بالكامل عشان السهم يفضل ظاهر)
+# 2. حقن CSS مخصص (بدون إخفاء الشريط العلوي عشان السهم يشتغل)
 st.markdown("""
 <style>
-    /* إخفاء منيو Streamlit والفوتر والـ Deploy بس */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    .stAppDeployButton {display: none;}
-    [data-testid="stToolbar"] {display: none;}
-    
-    /* نثبت لون سهم القائمة الجانبية عشان يبان */
-    [data-testid="collapsedControl"] {
-        color: #60a5fa !important;
-        background-color: #1e293b !important;
-        border-radius: 10px !important;
-        padding: 5px !important;
-    }
-    
+    /* تنسيق الخلفية والألوان */
     .stApp {
         background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
         color: #e2e8f0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     
+    /* تنسيق مربع الإدخال */
     .stTextArea textarea {
         background-color: rgba(255, 255, 255, 0.05) !important;
         color: #fff !important;
@@ -48,6 +36,7 @@ st.markdown("""
         box-shadow: 0 0 20px rgba(96, 165, 250, 0.4) !important;
     }
     
+    /* تنسيق الزرار */
     .stButton > button {
         background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
         color: white !important;
@@ -65,6 +54,7 @@ st.markdown("""
         box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6) !important;
     }
 
+    /* تنسيق كارت النتيجة */
     .result-card {
         background: rgba(30, 41, 59, 0.7);
         backdrop-filter: blur(10px);
