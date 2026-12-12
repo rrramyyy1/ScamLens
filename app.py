@@ -8,15 +8,25 @@ st.set_page_config(
     page_title="ScamLens | Advanced AI",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="expanded"  # <--- التعديل هنا: القائمة هتفتح لوحدها
+    initial_sidebar_state="expanded"  # القائمة هتفتح لوحدها
 )
 
-# 2. حقن CSS مخصص لتصميم متطور (Cyber Security Theme)
+# 2. حقن CSS مخصص لتصميم متطور
 st.markdown("""
 <style>
+    /* إخفاء منيو Streamlit والفوتر بس نسيب سهم القائمة الجانبية يظهر */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
+    
+    /* إظهار سهم القائمة الجانبية (اللي فوق على الشمال) */
+    [data-testid="collapsedControl"] {
+        visibility: visible !important;
+        display: block !important;
+        color: #60a5fa !important;
+        top: 2rem;
+        left: 1rem;
+    }
     
     .stApp {
         background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
