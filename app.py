@@ -11,17 +11,15 @@ st.set_page_config(
     initial_sidebar_state="expanded"  # القائمة هتفتح لوحدها
 )
 
-# 2. حقن CSS مخصص (بدون إخفاء الشريط العلوي عشان السهم يشتغل)
+# 2. حقن CSS مخصص
 st.markdown("""
 <style>
-    /* تنسيق الخلفية والألوان */
     .stApp {
         background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
         color: #e2e8f0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     
-    /* تنسيق مربع الإدخال */
     .stTextArea textarea {
         background-color: rgba(255, 255, 255, 0.05) !important;
         color: #fff !important;
@@ -36,7 +34,6 @@ st.markdown("""
         box-shadow: 0 0 20px rgba(96, 165, 250, 0.4) !important;
     }
     
-    /* تنسيق الزرار */
     .stButton > button {
         background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
         color: white !important;
@@ -54,7 +51,6 @@ st.markdown("""
         box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6) !important;
     }
 
-    /* تنسيق كارت النتيجة */
     .result-card {
         background: rgba(30, 41, 59, 0.7);
         backdrop-filter: blur(10px);
@@ -99,7 +95,8 @@ if password == "admin123":
     for row in recent:
         st.sidebar.caption(f"⏱ {row[3]} | {row[2]} ({row[1]}/100)")
 else:
-    st.sidebar.info("💡 أدخل كلمة المرور (admin123) لعرض إحصائيات النظام.")
+    # شيلنا الباسورد من هنا عشان تبقى احترافية
+    st.sidebar.info("💡 يرجى إدخال كلمة مرور مدير النظام لعرض الإحصائيات.")
 
 # 4. الهيدر
 st.markdown("""
