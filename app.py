@@ -14,6 +14,17 @@ st.set_page_config(
 # 2. حقن CSS مخصص
 st.markdown("""
 <style>
+    /* إخفاء الشريط العلوي المزعج والفوتر (الشريط الأحمر) */
+    #MainMenu {visibility: hidden !important;}
+    footer {visibility: hidden !important;}
+    .stAppDeployButton {display: none !important;}
+    [data-testid="stToolbar"] {display: none !important;}
+    [data-testid="stFooter"] {display: none !important;}
+    
+    /* إخفاء شريط Streamlit الأحمر اللي في الموبايل */
+    .stApp > footer {visibility: hidden !important;}
+    div[data-testid="stBottomBlockContainer"] + div {visibility: hidden !important;}
+
     .stApp {
         background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
         color: #e2e8f0;
@@ -95,7 +106,6 @@ if password == "admin123":
     for row in recent:
         st.sidebar.caption(f"⏱ {row[3]} | {row[2]} ({row[1]}/100)")
 else:
-    # شيلنا الباسورد من هنا عشان تبقى احترافية
     st.sidebar.info("💡 يرجى إدخال كلمة مرور مدير النظام لعرض الإحصائيات.")
 
 # 4. الهيدر
